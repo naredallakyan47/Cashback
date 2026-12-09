@@ -394,7 +394,6 @@ let msgTxt = "", coTxt = "";
 
 function cycle(f, k){
   const L = PAY[f], i = Math.min(Math.max(k, 1), L.length) - 1, pay = L[i];
-  if (f === 7) return {from: pay - 7*DAY, to: pay, pay};
   const to = pay - (f === 1 ? 0 : DAY);
   const from = (f === 2 || f === 3) && i > 0 ? L[i-1] : to - (f-1)*DAY;
   return {from, to, pay};
