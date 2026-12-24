@@ -25,6 +25,11 @@ background:radial-gradient(circle at 8% 0%,color-mix(in srgb,var(--accent) 24%,t
 .logo svg{width:26px;height:26px}
 .head h1{margin:0;font-size:clamp(18px,2.6vw,25px);letter-spacing:-.3px}
 .head p{margin:3px 0 0;font-size:13px;opacity:.9}
+.head-actions{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex:none}
+.lang-sw{display:flex;align-items:center;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.lang-btn{border:0;background:transparent;color:rgba(255,255,255,.85);font:inherit;font-size:12px;font-weight:800;letter-spacing:.4px;padding:7px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.lang-btn:hover{color:#fff;background:rgba(255,255,255,.18)}
+.lang-btn.on{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .tg{position:relative;z-index:1;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.25s}
 .tg:hover{background:rgba(255,255,255,.32);transform:rotate(18deg) scale(1.05)}
 .tg svg{width:22px;height:22px}.tg .sun{display:none}
@@ -69,7 +74,7 @@ input::placeholder{color:var(--muted);opacity:.55}
 .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
 .test{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 .test input{width:auto;padding:8px 10px;font-size:13px;font-weight:500}
-@media (max-width:520px){.head p{display:none}.layout{gap:18px}.msg.has{padding-right:54px}}
+@media (max-width:620px){.head{flex-wrap:wrap}.head p{display:none}.head-actions{margin-left:auto}.lang-btn{padding:6px 8px;font-size:11px}.tg{width:40px;height:40px}.layout{gap:18px}.msg.has{padding-right:54px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 [hidden]{display:none!important}
@@ -91,32 +96,39 @@ details.sec summary small{display:block;font-weight:500;font-size:12px;color:var
   <header class="head">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M15.5 6.3A6 6 0 1 1 6.3 15.5"/><path d="M9 6.5v5M7.3 8h3M7.3 10.2h3"/></svg></span>
-      <div><h1>Քեշբեքի հաշվիչ</h1><p>Մուտքագրեք տվյալները՝ կտեսնեք գումարը և վճարման օրը</p></div>
+      <div><h1 id="t_title">Քեշբեքի հաշվիչ</h1><p id="t_sub">Մուտքագրեք տվյալները՝ կտեսնեք գումարը և վճարման օրը</p></div>
     </div>
-    <button class="tg" id="tg" type="button" aria-label="Փոխել թեման" title="Մութ / լուսավոր">
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+    <div class="head-actions">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button class="lang-btn on" type="button" data-lang="hy">HY</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="ru">RU</button>
+      </div>
+      <button class="tg" id="tg" type="button" aria-label="Փոխել թեման" title="Մութ / լուսավոր">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </header>
   <nav class="tabs">
-    <button class="tab on" type="button" data-t="pan1">Casino</button>
-    <button class="tab" type="button" data-t="pan2">Live Casino</button>
-    <button class="tab" type="button" data-t="pan3">XP հաշվիչ</button>
+    <button class="tab on" type="button" data-t="pan1" id="t_tab1">Casino</button>
+    <button class="tab" type="button" data-t="pan2" id="t_tab2">Live Casino</button>
+    <button class="tab" type="button" data-t="pan3" id="t_tab3">XP հաշվիչ</button>
   </nav>
   <main class="layout panel" id="pan1">
     <section class="col">
       <div class="row">
-        <div><label for="level">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="level" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
+        <div><label for="level" id="t_lvl1">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="level" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
         <div><label for="bet">BET</label><input id="bet" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
         <div><label for="win">WIN</label><input id="win" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
       </div>
       <div class="tier" id="tier"></div>
-      <div class="total">Ընդհանուր հաշվարկված՝ <b id="total">0</b> ֏<span>(Bet − Win) × տոկոս / 100</span></div>
-      <div class="res"><small>Քեշբեք (առաջին 50%)</small><strong id="out">0</strong><em id="enough"></em></div>
-      <div class="pig"><h3>🐷 Խնայատուփեր՝ մյուս 50% (<span id="pigsum">0</span> ֏)</h3>
-        <div class="item" id="r1"><span>Օրական (20%) · 20+ մակ.</span><b id="p1">0</b></div>
-        <div class="item" id="r2"><span>Շաբաթական (30%) · 30+ մակ.</span><b id="p2">0</b></div>
-        <div class="item" id="r3"><span>Ամսական (50%) · 45+ մակ.</span><b id="p3">0</b></div>
+      <div class="total"><span id="t_tot_lbl">Ընդհանուր հաշվարկված՝</span> <b id="total">0</b> ֏<span id="t_tot_formula">(Bet − Win) × տոկոս / 100</span></div>
+      <div class="res"><small id="t_res1">Քեշբեք (առաջին 50%)</small><strong id="out">0</strong><em id="enough"></em></div>
+      <div class="pig"><h3 id="t_pig_h">🐷 Խնայատուփեր՝ մյուս 50% (<span id="pigsum">0</span> ֏)</h3>
+        <div class="item" id="r1"><span id="t_r1">Օրական (20%) · 20+ մակ.</span><b id="p1">0</b></div>
+        <div class="item" id="r2"><span id="t_r2">Շաբաթական (30%) · 30+ մակ.</span><b id="p2">0</b></div>
+        <div class="item" id="r3"><span id="t_r3">Ամսական (50%) · 45+ մակ.</span><b id="p3">0</b></div>
       </div>
     </section>
     <section class="col">
@@ -124,53 +136,53 @@ details.sec summary small{display:block;font-weight:500;font-size:12px;color:var
       <div class="tl" id="tl"></div>
       <div class="msg" id="msg"></div>
       <div class="sec">
-        <h2>Քեշաութ</h2>
-        <label for="cdt">ՕՊԵՐԱՏՈՐԸ ԸՆՏՐՈՒՄ Է ՕՐԸ ԵՎ ԺԱՄԸ</label>
+        <h2 id="t_co_h">Քեշաութ</h2>
+        <label for="cdt" id="t_co_lbl">ՕՊԵՐԱՏՈՐԸ ԸՆՏՐՈՒՄ Է ՕՐԸ ԵՎ ԺԱՄԸ</label>
         <input id="cdt" type="datetime-local">
         <div class="msg" id="co" style="display:block;margin-top:14px"></div>
-        <div class="note">Քեշաութը հասանելի է 20-րդ մակարդակից, և գումարը պետք է լինի առնվազն 500 ֏։ 00:00–10:00՝ նախորդ օրվա կուտակվածից հաշվին փոխանցվող մասի 50%, 10:00–00:00՝ տվյալ պահի դրությամբ կուտակվածից հաշվին փոխանցվող մասի 75%։</div>
+        <div class="note" id="t_co_note">Քեշաութը հասանելի է 20-րդ մակարդակից, և գումարը պետք է լինի առնվազն 500 ֏։ 00:00–10:00՝ նախորդ օրվա կուտակվածից հաշվին փոխանցվող մասի 50%, 10:00–00:00՝ տվյալ պահի դրությամբ կուտակվածից հաշվին փոխանցվող մասի 75%։</div>
       </div>
     </section>
   </main>
   <main class="layout panel" id="pan2" hidden>
     <section class="col">
       <div class="row">
-        <div><label for="llevel">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="llevel" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
+        <div><label for="llevel" id="t_lvl2">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="llevel" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
         <div><label for="lbet">BET</label><input id="lbet" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
         <div><label for="lwin">WIN</label><input id="lwin" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
       </div>
       <div class="tier" id="ltier"></div>
-      <div class="res"><small>Live Casino քեշբեք</small><strong id="lout">0</strong><em id="lenough"></em></div>
-      <div class="note">(Bet − Win) × տոկոս / 100 · նվազագույնը՝ 5,000 ֏ · ժամանակահատվածը՝ նախորդ երկուշաբթիից մինչև կիրակի</div>
+      <div class="res"><small id="t_res2">Live Casino քեշբեք</small><strong id="lout">0</strong><em id="lenough"></em></div>
+      <div class="note" id="t_live_note">(Bet − Win) × տոկոս / 100 · նվազագույնը՝ 5,000 ֏ · ժամանակահատվածը՝ նախորդ երկուշաբթիից մինչև կիրակի</div>
     </section>
     <section class="col">
       <div class="status" id="lstatus"></div>
       <div class="tl" id="ltl"></div>
       <div class="msg" id="lmsg"></div>
       <details class="sec">
-        <summary><span>Ակցիային չմասնակցող խաղեր</span></summary>
-        <div class="msg has" style="display:block;margin-top:14px"><p id="extxt"></p><button class="cp" title="Պատճենել" onclick="copy(this, EX)">📋</button></div>
+        <summary><span id="t_ex_sum">Ակցիային չմասնակցող խաղեր</span></summary>
+        <div class="msg has" style="display:block;margin-top:14px"><p id="extxt"></p><button class="cp" title="Պատճենել" onclick="copy(this, getEX())">📋</button></div>
       </details>
     </section>
   </main>
   <main class="layout panel" id="pan3" hidden>
     <section class="col">
       <div class="row">
-        <div><label for="xpStart">ՍՏԱՐՏ ՄԱԿԱՐԴԱԿ (1–79)</label><input id="xpStart" type="number" min="1" max="79" step="1" inputmode="numeric" placeholder="10"></div>
-        <div><label for="xpEnd">ՖԻՆԻՇ ՄԱԿԱՐԴԱԿ (2–80)</label><input id="xpEnd" type="number" min="2" max="80" step="1" inputmode="numeric" placeholder="15"></div>
+        <div><label for="xpStart" id="t_xp_s">ՍՏԱՐՏ ՄԱԿԱՐԴԱԿ (1–79)</label><input id="xpStart" type="number" min="1" max="79" step="1" inputmode="numeric" placeholder="10"></div>
+        <div><label for="xpEnd" id="t_xp_e">ՖԻՆԻՇ ՄԱԿԱՐԴԱԿ (2–80)</label><input id="xpEnd" type="number" min="2" max="80" step="1" inputmode="numeric" placeholder="15"></div>
       </div>
-      <div class="res"><small>Անհրաժեշտ XP</small><strong id="xpNeed">0</strong><em id="xpErr"></em></div>
-      <div class="pig"><h3>🎯 Անհրաժեշտ խաղարկման գումարը</h3>
-        <div class="item"><span>Կազինո (1 XP = 430 ֏)</span><b id="xpCas">0 ֏</b></div>
-        <div class="item"><span>Սպորտ (2 XP = 430 ֏)</span><b id="xpSpo">0 ֏</b></div>
+      <div class="res"><small id="t_xp_res">Անհրաժեշտ XP</small><strong id="xpNeed">0</strong><em id="xpErr"></em></div>
+      <div class="pig"><h3 id="t_xp_h">🎯 Անհրաժեշտ խաղարկման գումարը</h3>
+        <div class="item"><span id="t_xp_cas">Կազինո (1 XP = 430 ֏)</span><b id="xpCas">0 ֏</b></div>
+        <div class="item"><span id="t_xp_spo">Սպորտ (2 XP = 430 ֏)</span><b id="xpSpo">0 ֏</b></div>
       </div>
     </section>
     <section class="col">
       <div class="msg" id="xpMsg"></div>
-      <div class="note">Հաշվարկը կատարվում է ընտրված մակարդակների ընդհանուր XP շեմերի տարբերությամբ։ Կազինո բաժնում 1 XP-ի համար անհրաժեշտ է 430 ֏ խաղարկում, իսկ Սպորտ բաժնում 2 XP-ի համար՝ 430 ֏ (1 XP = 215 ֏)։</div>
+      <div class="note" id="t_xp_note">Հաշվարկը կատարվում է ընտրված մակարդակների ընդհանուր XP շեմերի տարբերությամբ։ Կազինո բաժնում 1 XP-ի համար անհրաժեշտ է 430 ֏ խաղարկում, իսկ Սպորտ բաժնում 2 XP-ի համար՝ 430 ֏ (1 XP = 215 ֏)։</div>
     </section>
   </main>
-  <footer class="foot"><div class="test"><span>Ստուգել ամսաթվով՝</span><input id="date" type="date"></div></footer>
+  <footer class="foot"><div class="test"><span id="t_date_lbl">Ստուգել ամսաթվով՝</span><input id="date" type="date"></div></footer>
 </div>
 
 <script>
@@ -373,15 +385,16 @@ const SHEET3 = [
   "11/4/2029", "11/7/2029", "11/10/2029", "11/13/2029", "11/16/2029", "11/19/2029", "11/22/2029", "11/25/2029",
   "11/28/2029"
 ];
+
 const parseD = s => { const [m, d, y] = s.split("/").map(Number); return Date.UTC(y, m-1, d); };
 const PAY = {2: SHEET2.map(parseD), 3: SHEET3.map(parseD)};
 (function(){ const d = [], w = [], end = Date.UTC(2040, 11, 31);
   for (let t = Date.UTC(2024, 10, 27); t <= end; t += DAY) d.push(t);
   for (let t = Date.UTC(2024, 11, 4); t <= end; t += 7*DAY) w.push(t);
   PAY[1] = d; PAY[7] = w;
-
   [2, 3].forEach(f => { const L = PAY[f]; while (L[L.length-1] < end) L.push(L[L.length-1] + f*DAY); });
 })();
+
 const $ = id => document.getElementById(id);
 const dd = t => { const d = new Date(t); return String(d.getUTCDate()).padStart(2,"0") + "/" + String(d.getUTCMonth()+1).padStart(2,"0"); };
 const ddy = t => dd(t) + "/" + String(new Date(t).getUTCFullYear()).slice(2);
@@ -390,12 +403,350 @@ const getTier = l => TIERS.find(t => l >= t[0] && l <= t[1]);
 const B = s => "\u0001" + s + "\u0002";
 const plain = s => s.replace(/[\u0001\u0002]/g, "");
 const html = s => s.replace(/\u0001/g, "<b>").replace(/\u0002/g, "</b>");
-let msgTxt = "", coTxt = "";
+let msgTxt = "", coTxt = "", lmsgTxt = "", xpMsgTxt = "";
+
+const I18N = {
+  hy: {
+    pageTitle: "Քեշբեքի հաշվիչ",
+    sub: "Մուտքագրեք տվյալները՝ կտեսնեք գումարը և վճարման օրը",
+    themeLabel: "Փոխել թեման",
+    themeTitle: "Մութ / լուսավոր",
+    copy: "Պատճենել",
+    tab1: "Casino",
+    tab2: "Live Casino",
+    tab3: "XP հաշվիչ",
+    lvl: "ՄԱԿԱՐԴԱԿ (1–80)",
+    totLbl: "Ընդհանուր հաշվարկված՝",
+    totFormula: "(Bet − Win) × տոկոս / 100",
+    res1: "Քեշբեք (առաջին 50%)",
+    pigPrefix: "Խնայատուփեր՝ մյուս 50%",
+    r1: "Օրական (20%) · 20+ մակ.",
+    r2: "Շաբաթական (30%) · 30+ մակ.",
+    r3: "Ամսական (50%) · 45+ մակ.",
+    coH: "Քեշաութ",
+    coLbl: "ՕՊԵՐԱՏՈՐԸ ԸՆՏՐՈՒՄ Է ՕՐԸ ԵՎ ԺԱՄԸ",
+    coNote: "Քեշաութը հասանելի է 20-րդ մակարդակից, և գումարը պետք է լինի առնվազն 500 ֏։ 00:00–10:00՝ նախորդ օրվա կուտակվածից հաշվին փոխանցվող մասի 50%, 10:00–00:00՝ տվյալ պահի դրությամբ կուտակվածից հաշվին փոխանցվող մասի 75%։",
+    res2: "Live Casino քեշբեք",
+    liveNote: "(Bet − Win) × տոկոս / 100 · նվազագույնը՝ 5,000 ֏ · ժամանակահատվածը՝ նախորդ երկուշաբթիից մինչև կիրակի",
+    exSum: "Ակցիային չմասնակցող խաղեր",
+    xpS: "ՍՏԱՐՏ ՄԱԿԱՐԴԱԿ (1–79)",
+    xpE: "ՖԻՆԻՇ ՄԱԿԱՐԴԱԿ (2–80)",
+    xpRes: "Անհրաժեշտ XP",
+    xpH: "🎯 Անհրաժեշտ խաղարկման գումարը",
+    xpCas: "Կազինո (1 XP = 430 ֏)",
+    xpSpo: "Սպորտ (2 XP = 430 ֏)",
+    xpNote: "Հաշվարկը կատարվում է ընտրված մակարդակների ընդհանուր XP շեմերի տարբերությամբ։ Կազինո բաժնում 1 XP-ի համար անհրաժեշտ է 430 ֏ խաղարկում, իսկ Սպորտ բաժնում 2 XP-ի համար՝ 430 ֏ (1 XP = 215 ֏)։",
+    dateLbl: "Ստուգել ամսաթվով՝",
+    okCas: "✓ Համարվում է քեշբեք",
+    noCas: "Բավարար չէ (պետք է առնվազն 500 դրամ)",
+    okLive: "✓ Փոխանցվում է հաշվին",
+    noLive: "Բավարար չէ (պետք է առնվազն 5,000 դրամ)",
+    noCb: "Քեշբեք չկա",
+    freqPill: f => f === 7 ? "Շաբաթական (չորեքշաբթի)" : f === 1 ? "Օրական" : f + " օրը մեկ",
+    freqMsg: f => f === 7 ? "շաբաթական" : f === 1 ? "օրական" : f + " օրը մեկ",
+    liveFreqPill: "Ամեն երկուշաբթի՝ մինչև 13:00",
+    todayTitle: "Այսօր քեշբեքի օրն է",
+    tomorrowTitle: "Վաղը քեշբեքի օրն է",
+    laterTitle: d => "Հաջորդ քեշբեքը՝ " + d,
+    payDay: d => "Վճարման օր՝ <b>" + d + "</b>",
+    payDayLive: d => "Վճարման օր՝ <b>" + d + "</b> (մինչև ժամը 13:00)",
+    accumulated: (per, kind) => "Կուտակվածը՝ <b>" + per + "</b> " + (kind === "range" ? "ժամանակահատվածի" : kind === "day" ? "օրվա" : "օրերի") + " համար",
+    nextPays: "Հաջորդ վճարումները",
+    winGtBet: "Հարգելի օգտատեր, քանի որ Ձեզ մոտ շահումների գումարային արժեքը գերազանցում է խաղարկումների գումարային արժեքին, այս պահին հասանելի քեշբեք չունեք։",
+    coEnterLvl: "Մուտքագրեք մակարդակը (1–80)։",
+    coLowLvl: "Քեշաութ ֆունկցիան հասանելի չէ. այն գործում է Լոյալության Ծրագրի <b>20-րդ</b> մակարդակից սկսած։",
+    coPickDt: "Ընտրեք օրը և ժամը։",
+    coZero: "Կուտակված քեշբեք չկա, ուստի քեշաութի գումար չի ձևավորվում։",
+    coLowAmt: (rate, amt) => "Քեշաութ հնարավոր չէ. " + rate + "%-ի չափով հաշվարկված գումարը (<b>" + amt + " ֏</b>) չի գերազանցում 500 դրամը, այսինքն՝ բավարար չէ։",
+    coMsg: (level, early, dayStr, timeStr, rate, amt) => {
+      const src = early
+        ? "նախորդ օրվա (" + B(dayStr) + ") խաղացած և պարտված խաղադրույքներից ձևավորված քեշբեքից հաշվին փոխանցվող մասի"
+        : "տվյալ օրվա (" + B(dayStr) + ") ժամը " + B(timeStr) + "-ի դրությամբ խաղացած և պարտված խաղադրույքներից ձևավորված քեշբեքից հաշվին փոխանցվող մասի";
+      return [
+        "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ հասանելի է քեշաութ։ Քեշաութը տրամադրվում է " + src + " " + B(rate + "%") + "-ի չափով՝ " + B(amt + " ֏") + "։",
+        "Տեղեկացնում ենք, որ քեշբեքի հաշվարկման ժամանակահատվածում քեշաութից կարելի է օգտվել առավելագույնը մեկ անգամ, և օգտվելուց հետո ժամանակացույցով սահմանված քեշբեքը չի տրամադրվում։"
+      ];
+    },
+    pigNames: [[20,"օրական"],[30,"շաբաթական"],[45,"ամսական"]],
+    casMsgOk: (level, fr, per, pay, nxPay, pct, cash, half, p1, p2, p3, names) => {
+      const lst = names.length > 1 ? names.slice(0,-1).join(", ") + " և " + names[names.length-1] : names[0];
+      const avail = !names.length
+        ? "Ձեր ընթացիկ մակարդակում խնայատուփերը դեռ հասանելի չեն։"
+        : "Ձեր ընթացիկ մակարդակում հասանելի " + (names.length > 1 ? "են " : "է ") + B(lst) + " խնայատուփ" + (names.length > 1 ? "երը" : "ը") + "։";
+      return [
+        {p: "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ քեշբեքը տրամադրվում է " + B(fr) + "։ " + per + " համար կուտակված քեշբեքը կփոխանցվի " + B(pay) + "-ին հասանելիության և «Քեշբեք Քեշաութ» բաժնում հաստատելուց հետո, իսկ հաջորդ վճարումը կկատարվի " + B(nxPay) + "-ին։"},
+        {p: "Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(cash + " ֏") + ", որից."},
+        {ul: [
+          B(half + " ֏") + "-ը (50%) կփոխանցվի անմիջապես Ձեր հաշվին,",
+          B(half + " ֏") + "-ը (50%) կուղղվի խնայատուփերին՝ բաշխվելով օրական՝ " + B(p1 + " ֏") + " (20%), շաբաթական՝ " + B(p2 + " ֏") + " (30%) և ամսական՝ " + B(p3 + " ֏") + " (50%) բաժինների միջև։"
+        ]},
+        {p: "Տեղեկացնում ենք, որ խնայատուփերի բացման համար գործում են մակարդակային սահմանափակումներ (օրական՝ 20+, շաբաթական՝ 30+, ամսական՝ 45+)։ Հետևաբար, " + avail}
+      ];
+    },
+    casMsgLow: (level, fr, per, pct, cash, half) => [
+      {p: "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ քեշբեքը տրամադրվում է " + B(fr) + "։ " + per + " համար Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(cash + " ֏") + ", որի 50%-ը՝ " + B(half + " ֏") + ", չի գերազանցում 500 դրամը՝ հաշվին փոխանցման նվազագույն շեմը։ Այդ իսկ պատճառով տվյալ ժամանակահատվածի համար քեշբեք հասանելի չէ։"}
+    ],
+    perText: (c) => c.from === c.to ? dd(c.from) + " օրվա" : dd(c.from) + "–" + dd(c.to) + " ժամանակահատվածի",
+    liveMsgOk: (level, per, pay, nxPay, pct, cash) => [
+      "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ Live Casino քեշբեքը տրամադրվում է շաբաթական՝ ամեն երկուշաբթի, մինչև ժամը " + B("13:00") + "-ը։ " + B(per) + " ժամանակահատվածի համար կուտակված քեշբեքը կփոխանցվի " + B(pay) + "-ին, իսկ հաջորդ վճարումը կկատարվի " + B(nxPay) + "-ին։",
+      "Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(cash + " ֏") + ", որը կփոխանցվի անմիջապես Ձեր հաշվին։"
+    ],
+    liveMsgLow: (level, per, pct, cash) => [
+      "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ Live Casino քեշբեքը տրամադրվում է շաբաթական՝ ամեն երկուշաբթի, մինչև ժամը " + B("13:00") + "-ը։ " + B(per) + " ժամանակահատվածի համար Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(cash + " ֏") + ", որը չի գերազանցում " + B("5000 դրամը") + "՝ հաշվին փոխանցման նվազագույն շեմը։ Այդ իսկ պատճառով տվյալ ժամանակահատվածի համար քեշբեք հասանելի չէ։"
+    ],
+    xpErr: "Ֆինիշ մակարդակը պետք է մեծ լինի Ստարտ մակարդակից",
+    xpMsg: (s, e, diffXP, casinoAMD, sportAMD) =>
+      "Հարգելի օգտատեր, այս պահին Դուք լոյալության " + B(s) + "-րդ մակարդակում եք։ Հաջորդ՝ " + B(e) + "-րդ մակարդակին անցնելու համար անհրաժեշտ է կուտակել ևս " + B(diffXP + " XP") + "։ Դրա համար կարող եք խաղարկել " + B(casinoAMD + " դրամ") + " կազինո բաժնում։" +
+      "\n\n" +
+      "Իսկ եթե նախընտրում եք սպորտը, ապա անհրաժեշտ է սպորտ բաժնում խաղարկել " + B(sportAMD + " դրամ") + "՝ կատարելով ցանկացած տեսակի խաղադրույք sport.vbet.am կայքում ցանկացած իրադարձության ելքի վրա առնվազն 1.3 գործակցով (էքսպրես և համակարգ խաղադրույքների դեպքում ընդհանուր գործակիցը ևս պետք է լինի առնվազն 1.3)։ Խնդրում ենք հաշվի առնել, որ նշվածից ցածր գործակցով խաղադրույքները միավորներ չեն ապահովում։",
+    ex: "Հարգելի օգտատեր, ակցիային չեն մասնակցում Լայվ Կազինոյի հետևյալ տեսակի խաղերը՝ Բակարա, Վիշապ Վագր, Սիկ Բո և Թին Փաթթի, ինչպես նաև Ավտո Ռուլետկա Ռետրո x500, x1000, x2000, x5000/Auto Roulette Retro x500, x1000, x2000, x5000, Ավտո Ռուլետկա Արկտիկ//Auto Roulette Arctic, Ավտո Ռուլետկա Արկտիկ/Auto Roulette Arctic x500, x1000, x2000, x5000/Auto Roulette Arctic x500, x1000, x2000, x5000, Ռուլետկա x500, x1000, x2000/Roulette x500, x1000, x2000, Լայվ Ռուլետկա x500, x1000, x2000, x5000/Live Roulette x500, x1000, x2000, x5000, Ֆյուժն Ռուլետկա/Fusion Roulette, Թեքսաս Հոլդ՛եմ ՎԻՊ/Texas Hold’em VIP, Թեքսաս Հոլդ՛եմ Մալթիփլայեր/Texas Hold’em Multiplayer, Անլիմիթիդ Թեքսաս Հոլդ՛եմ/Unlimited Texas Hold’em, Օազիզ ՎԻՊ Պոկեր/Oasis VIP Poker, Ռաշն Պոկեր ՎԻՊ/Russian Poker VIP, Թիփ Լայվ Վեգաս/Tip Live Vegas, Լայվ Վեգաս/Live Vegas, Սիքս Քարդ Պոկեր ՎԻՊ/Six Card Poker VIP։"
+  },
+  en: {
+    pageTitle: "Cashback Calculator",
+    sub: "Enter the details to see the amount and payout date",
+    themeLabel: "Toggle theme",
+    themeTitle: "Dark / light",
+    copy: "Copy",
+    tab1: "Casino",
+    tab2: "Live Casino",
+    tab3: "XP Calculator",
+    lvl: "LEVEL (1–80)",
+    totLbl: "Total calculated:",
+    totFormula: "(Bet − Win) × percentage / 100",
+    res1: "Cashback (first 50%)",
+    pigPrefix: "Piggy banks: other 50%",
+    r1: "Daily (20%) · lvl 20+",
+    r2: "Weekly (30%) · lvl 30+",
+    r3: "Monthly (50%) · lvl 45+",
+    coH: "Cashout",
+    coLbl: "OPERATOR SELECTS DATE AND TIME",
+    coNote: "Cashout is available from level 20, and the amount must be at least 500 AMD. 00:00–10:00: 50% of the transferable share accumulated the previous day; 10:00–00:00: 75% of the transferable share accumulated as of the current time.",
+    res2: "Live Casino Cashback",
+    liveNote: "(Bet − Win) × percentage / 100 · minimum: 5,000 AMD · period: previous Monday to Sunday",
+    exSum: "Excluded games",
+    xpS: "START LEVEL (1–79)",
+    xpE: "TARGET LEVEL (2–80)",
+    xpRes: "Required XP",
+    xpH: "🎯 Required wagering amount",
+    xpCas: "Casino (1 XP = 430 AMD)",
+    xpSpo: "Sports (2 XP = 430 AMD)",
+    xpNote: "Calculated from the difference between the total XP thresholds of the selected levels. In Casino, 1 XP requires 430 AMD wagered; in Sports, 2 XP requires 430 AMD (1 XP = 215 AMD).",
+    dateLbl: "Check by date:",
+    okCas: "✓ Eligible for cashback",
+    noCas: "Not enough (minimum 500 AMD required)",
+    okLive: "✓ Credited to balance",
+    noLive: "Not enough (minimum 5,000 AMD required)",
+    noCb: "No cashback",
+    freqPill: f => f === 7 ? "Weekly (Wednesday)" : f === 1 ? "Daily" : "Every " + f + " days",
+    freqMsg: f => f === 7 ? "weekly" : f === 1 ? "daily" : "every " + f + " days",
+    liveFreqPill: "Every Monday until 13:00",
+    todayTitle: "Today is cashback day",
+    tomorrowTitle: "Tomorrow is cashback day",
+    laterTitle: d => "Next cashback: " + d,
+    payDay: d => "Payout date: <b>" + d + "</b>",
+    payDayLive: d => "Payout date: <b>" + d + "</b> (until 13:00)",
+    accumulated: (per, kind) => "Accumulated for: <b>" + per + "</b> " + (kind === "range" ? "period" : kind === "day" ? "" : "days"),
+    nextPays: "Upcoming payouts",
+    winGtBet: "Dear user, since your total winnings exceed your total wagered amount, you currently have no cashback available.",
+    coEnterLvl: "Enter the level (1–80).",
+    coLowLvl: "The Cashout feature is unavailable; it is active starting from Loyalty Program level <b>20</b>.",
+    coPickDt: "Select the date and time.",
+    coZero: "There is no accumulated cashback, so no cashout amount is available.",
+    coLowAmt: (rate, amt) => "Cashout is not available: the calculated " + rate + "% amount (<b>" + amt + " AMD</b>) does not exceed 500 AMD, so it is insufficient.",
+    coMsg: (level, early, dayStr, timeStr, rate, amt) => {
+      const src = early
+        ? "of the transferable share of cashback accumulated from bets played and lost on the previous day (" + B(dayStr) + ")"
+        : "of the transferable share of cashback accumulated from bets played and lost today (" + B(dayStr) + ") as of " + B(timeStr);
+      return [
+        "Dear user, you are at Loyalty level " + B(level) + ", where Cashout is available. Cashout is provided at " + B(rate + "%") + " " + src + ", totaling " + B(amt + " AMD") + ".",
+        "Please note that during a cashback calculation period, Cashout can be used at most once, and once used, the scheduled cashback will not be credited."
+      ];
+    },
+    pigNames: [[20,"daily"],[30,"weekly"],[45,"monthly"]],
+    casMsgOk: (level, fr, per, pay, nxPay, pct, cash, half, p1, p2, p3, names) => {
+      const lst = names.length > 1 ? names.slice(0,-1).join(", ") + " and " + names[names.length-1] : names[0];
+      const avail = !names.length
+        ? "Piggy banks are not yet available at your current level."
+        : "At your current level, the " + B(lst) + " piggy bank" + (names.length > 1 ? "s are" : " is") + " available.";
+      return [
+        {p: "Dear user, you are at Loyalty level " + B(level) + ", where cashback is provided " + B(fr) + ". Cashback accumulated for " + per + " will be credited on " + B(pay) + " once available and confirmed in the \"Cashback Cashout\" section, and the next payout will be made on " + B(nxPay) + "."},
+        {p: "Your total " + B(pct + "%") + " cashback is " + B(cash + " AMD") + ", of which:"},
+        {ul: [
+          B(half + " AMD") + " (50%) will be credited directly to your balance,",
+          B(half + " AMD") + " (50%) will go to piggy banks: daily — " + B(p1 + " AMD") + " (20%), weekly — " + B(p2 + " AMD") + " (30%), and monthly — " + B(p3 + " AMD") + " (50%)."
+        ]},
+        {p: "Please note that level restrictions apply to opening piggy banks (daily: 20+, weekly: 30+, monthly: 45+). Therefore, " + avail}
+      ];
+    },
+    casMsgLow: (level, fr, per, pct, cash, half) => [
+      {p: "Dear user, you are at Loyalty level " + B(level) + ", where cashback is provided " + B(fr) + ". Your total " + B(pct + "%") + " cashback for " + per + " is " + B(cash + " AMD") + ", and 50% of it (" + B(half + " AMD") + ") does not exceed the 500 AMD minimum threshold for crediting. Therefore, cashback is not available for this period."}
+    ],
+    perText: (c) => c.from === c.to ? dd(c.from) : dd(c.from) + "–" + dd(c.to),
+    liveMsgOk: (level, per, pay, nxPay, pct, cash) => [
+      "Dear user, you are at Loyalty level " + B(level) + ", where Live Casino cashback is provided weekly — every Monday until " + B("13:00") + ". Cashback accumulated for " + B(per) + " will be credited on " + B(pay) + ", and the next payout will be made on " + B(nxPay) + ".",
+      "Your total " + B(pct + "%") + " cashback is " + B(cash + " AMD") + ", which will be credited directly to your balance."
+    ],
+    liveMsgLow: (level, per, pct, cash) => [
+      "Dear user, you are at Loyalty level " + B(level) + ", where Live Casino cashback is provided weekly — every Monday until " + B("13:00") + ". Your total " + B(pct + "%") + " cashback for " + B(per) + " is " + B(cash + " AMD") + ", which does not exceed the " + B("5,000 AMD") + " minimum threshold for crediting. Therefore, cashback is not available for this period."
+    ],
+    xpErr: "Target level must be greater than Start level",
+    xpMsg: (s, e, diffXP, casinoAMD, sportAMD) =>
+      "Dear user, you are currently at Loyalty level " + B(s) + ". To advance to level " + B(e) + ", you need to accumulate " + B(diffXP + " XP") + " more. To do this, you can wager " + B(casinoAMD + " AMD") + " in the Casino section." +
+      "\n\n" +
+      "If you prefer Sports, you need to wager " + B(sportAMD + " AMD") + " in the Sports section by placing any bet on sport.vbet.am on any event outcome with minimum odds of 1.3 (for express and system bets, the total odds must also be at least 1.3). Please note that bets with lower odds do not earn points.",
+    ex: "Dear user, the following Live Casino games do not participate in the promotion: Baccarat, Dragon Tiger, Sic Bo, and Teen Patti, as well as Auto Roulette Retro x500, x1000, x2000, x5000, Auto Roulette Arctic, Auto Roulette Arctic x500, x1000, x2000, x5000, Roulette x500, x1000, x2000, Live Roulette x500, x1000, x2000, x5000, Fusion Roulette, Texas Hold’em VIP, Texas Hold’em Multiplayer, Unlimited Texas Hold’em, Oasis VIP Poker, Russian Poker VIP, Tip Live Vegas, Live Vegas, Six Card Poker VIP."
+  },
+  ru: {
+    pageTitle: "Калькулятор кешбэка",
+    sub: "Введите данные, чтобы увидеть сумму и дату выплаты",
+    themeLabel: "Сменить тему",
+    themeTitle: "Тёмная / светлая",
+    copy: "Копировать",
+    tab1: "Casino",
+    tab2: "Live Casino",
+    tab3: "XP калькулятор",
+    lvl: "УРОВЕНЬ (1–80)",
+    totLbl: "Всего начислено:",
+    totFormula: "(Bet − Win) × процент / 100",
+    res1: "Кешбэк (первые 50%)",
+    pigPrefix: "Копилки: вторые 50%",
+    r1: "Ежедневная (20%) · ур. 20+",
+    r2: "Еженедельная (30%) · ур. 30+",
+    r3: "Ежемесячная (50%) · ур. 45+",
+    coH: "Кешаут",
+    coLbl: "ОПЕРАТОР ВЫБИРАЕТ ДАТУ И ВРЕМЯ",
+    coNote: "Кешаут доступен с 20-го уровня, и сумма должна быть не менее 500 ֏. 00:00–10:00 — 50% от переводимой части, накопленной за предыдущий день; 10:00–00:00 — 75% от переводимой части, накопленной на текущий момент.",
+    res2: "Live Casino кешбэк",
+    liveNote: "(Bet − Win) × процент / 100 · минимум: 5,000 ֏ · период: с предыдущего понедельника по воскресенье",
+    exSum: "Игры, не участвующие в акции",
+    xpS: "СТАРТОВЫЙ УРОВЕНЬ (1–79)",
+    xpE: "ЦЕЛЕВОЙ УРОВЕНЬ (2–80)",
+    xpRes: "Необходимый XP",
+    xpH: "🎯 Необходимая сумма ставок",
+    xpCas: "Казино (1 XP = 430 ֏)",
+    xpSpo: "Спорт (2 XP = 430 ֏)",
+    xpNote: "Расчёт выполняется по разнице общих порогов XP выбранных уровней. В разделе Казино для 1 XP требуется отыграть 430 ֏, а в разделе Спорт для 2 XP — 430 ֏ (1 XP = 215 ֏).",
+    dateLbl: "Проверить по дате:",
+    okCas: "✓ Считается кешбэком",
+    noCas: "Недостаточно (нужно минимум 500 драм)",
+    okLive: "✓ Зачисляется на счёт",
+    noLive: "Недостаточно (нужно минимум 5,000 драм)",
+    noCb: "Нет кешбэка",
+    freqPill: f => f === 7 ? "Еженедельно (среда)" : f === 1 ? "Ежедневно" : "Раз в " + f + " дня",
+    freqMsg: f => f === 7 ? "еженедельно" : f === 1 ? "ежедневно" : "раз в " + f + " дня",
+    liveFreqPill: "Каждый понедельник до 13:00",
+    todayTitle: "Сегодня день кешбэка",
+    tomorrowTitle: "Завтра день кешбэка",
+    laterTitle: d => "Следующий кешбэк: " + d,
+    payDay: d => "Дата выплаты: <b>" + d + "</b>",
+    payDayLive: d => "Дата выплаты: <b>" + d + "</b> (до 13:00)",
+    accumulated: (per, kind) => "Накоплено за: <b>" + per + "</b> " + (kind === "range" ? "период" : kind === "day" ? "" : "дн."),
+    nextPays: "Следующие выплаты",
+    winGtBet: "Уважаемый пользователь, поскольку сумма Ваших выигрышей превышает сумму ставок, на данный момент кешбэк недоступен.",
+    coEnterLvl: "Введите уровень (1–80).",
+    coLowLvl: "Функция кешаута недоступна: она действует начиная с <b>20-го</b> уровня Программы лояльности.",
+    coPickDt: "Выберите дату и время.",
+    coZero: "Накопленного кешбэка нет, поэтому сумма кешаута не формируется.",
+    coLowAmt: (rate, amt) => "Кешаут невозможен: рассчитанная сумма " + rate + "% (<b>" + amt + " ֏</b>) не превышает 500 драм, то есть недостаточна.",
+    coMsg: (level, early, dayStr, timeStr, rate, amt) => {
+      const src = early
+        ? "переводимой части кешбэка, сформированного из сыгранных и проигранных ставок за предыдущий день (" + B(dayStr) + ")"
+        : "переводимой части кешбэка, сформированного из сыгранных и проигранных ставок за текущий день (" + B(dayStr) + ") по состоянию на " + B(timeStr);
+      return [
+        "Уважаемый пользователь, Вы находитесь на " + B(level) + "-м уровне лояльности, где доступен кешаут. Кешаут предоставляется в размере " + B(rate + "%") + " от " + src + " — " + B(amt + " ֏") + ".",
+        "Информируем, что в течение расчётного периода кешбэка кешаутом можно воспользоваться максимум один раз, и после его использования кешбэк по графику не предоставляется."
+      ];
+    },
+    pigNames: [[20,"ежедневная"],[30,"еженедельная"],[45,"ежемесячная"]],
+    casMsgOk: (level, fr, per, pay, nxPay, pct, cash, half, p1, p2, p3, names) => {
+      const lst = names.length > 1 ? names.slice(0,-1).join(", ") + " и " + names[names.length-1] : names[0];
+      const avail = !names.length
+        ? "На Вашем текущем уровне копилки пока недоступны."
+        : "На Вашем текущем уровне доступны " + B(lst) + " копилк" + (names.length > 1 ? "и" : "а") + ".";
+      return [
+        {p: "Уважаемый пользователь, Вы находитесь на " + B(level) + "-м уровне лояльности, где кешбэк предоставляется " + B(fr) + ". Кешбэк, накопленный за " + per + ", будет зачислен " + B(pay) + " при доступности и после подтверждения в разделе «Cashback Cashout», а следующая выплата состоится " + B(nxPay) + "."},
+        {p: "Ваш общий кешбэк " + B(pct + "%") + " составляет " + B(cash + " ֏") + ", из которых:"},
+        {ul: [
+          B(half + " ֏") + " (50%) будет зачислено непосредственно на Ваш счёт,",
+          B(half + " ֏") + " (50%) будет направлено в копилки: ежедневная — " + B(p1 + " ֏") + " (20%), еженедельная — " + B(p2 + " ֏") + " (30%) и ежемесячная — " + B(p3 + " ֏") + " (50%)."
+        ]},
+        {p: "Информируем, что для открытия копилок действуют ограничения по уровням (ежедневная: 20+, еженедельная: 30+, ежемесячная: 45+). Следовательно, " + avail}
+      ];
+    },
+    casMsgLow: (level, fr, per, pct, cash, half) => [
+      {p: "Уважаемый пользователь, Вы находитесь на " + B(level) + "-м уровне лояльности, где кешбэк предоставляется " + B(fr) + ". За " + per + " Ваш общий кешбэк " + B(pct + "%") + " составляет " + B(cash + " ֏") + ", 50% от которого (" + B(half + " ֏") + ") не превышает 500 драм — минимальный порог зачисления на счёт. По этой причине за данный период кешбэк недоступен."}
+    ],
+    perText: (c) => c.from === c.to ? dd(c.from) : dd(c.from) + "–" + dd(c.to),
+    liveMsgOk: (level, per, pay, nxPay, pct, cash) => [
+      "Уважаемый пользователь, Вы находитесь на " + B(level) + "-м уровне лояльности, где кешбэк Live Casino предоставляется еженедельно — каждый понедельник до " + B("13:00") + ". Кешбэк, накопленный за период " + B(per) + ", будет зачислен " + B(pay) + ", а следующая выплата состоится " + B(nxPay) + ".",
+      "Ваш общий кешбэк " + B(pct + "%") + " составляет " + B(cash + " ֏") + ", который будет зачислен непосредственно на Ваш счёт."
+    ],
+    liveMsgLow: (level, per, pct, cash) => [
+      "Уважаемый пользователь, Вы находитесь на " + B(level) + "-м уровне лояльности, где кешбэк Live Casino предоставляется еженедельно — каждый понедельник до " + B("13:00") + ". За период " + B(per) + " Ваш общий кешбэк " + B(pct + "%") + " составляет " + B(cash + " ֏") + ", что не превышает минимальный порог зачисления " + B("5000 драм") + ". По этой причине за данный период кешбэк недоступен."
+    ],
+    xpErr: "Целевой уровень должен быть больше стартового",
+    xpMsg: (s, e, diffXP, casinoAMD, sportAMD) =>
+      "Уважаемый пользователь, в данный момент Вы находитесь на " + B(s) + "-м уровне лояльности. Для перехода на " + B(e) + "-й уровень необходимо накопить ещё " + B(diffXP + " XP") + ". Для этого Вы можете отыграть " + B(casinoAMD + " драм") + " в разделе Казино." +
+      "\n\n" +
+      "Если Вы предпочитаете спорт, необходимо отыграть " + B(sportAMD + " драм") + " в разделе Спорт, делая любые ставки на сайте sport.vbet.am на исход любого события с коэффициентом не ниже 1.3 (для экспресс- и системных ставок общий коэффициент также должен быть не ниже 1.3). Пожалуйста, учтите, что ставки с более низким коэффициентом баллы не приносят.",
+    ex: "Уважаемый пользователь, в акции не участвуют следующие игры Live Casino: Baccarat, Dragon Tiger, Sic Bo и Teen Patti, а также Auto Roulette Retro x500, x1000, x2000, x5000, Auto Roulette Arctic, Auto Roulette Arctic x500, x1000, x2000, x5000, Roulette x500, x1000, x2000, Live Roulette x500, x1000, x2000, x5000, Fusion Roulette, Texas Hold’em VIP, Texas Hold’em Multiplayer, Unlimited Texas Hold’em, Oasis VIP Poker, Russian Poker VIP, Tip Live Vegas, Live Vegas, Six Card Poker VIP."
+  }
+};
+
+let LANG = "hy";
+try { const saved = localStorage.getItem("cb-lang"); if (I18N[saved]) LANG = saved; } catch(e) {}
+const L = () => I18N[LANG];
+const getEX = () => L().ex;
+
+function applyLang(lang){
+  if (!I18N[lang]) return;
+  LANG = lang;
+  try { localStorage.setItem("cb-lang", lang); } catch(e) {}
+  document.documentElement.lang = lang;
+  const t = L();
+  document.title = t.pageTitle;
+  $("t_title").textContent = t.pageTitle;
+  $("t_sub").textContent = t.sub;
+  $("tg").setAttribute("aria-label", t.themeLabel);
+  $("tg").setAttribute("title", t.themeTitle);
+  $("t_tab1").textContent = t.tab1;
+  $("t_tab2").textContent = t.tab2;
+  $("t_tab3").textContent = t.tab3;
+  $("t_lvl1").textContent = t.lvl;
+  $("t_lvl2").textContent = t.lvl;
+  $("t_tot_lbl").textContent = t.totLbl;
+  $("t_tot_formula").textContent = t.totFormula;
+  $("t_res1").textContent = t.res1;
+  $("t_pig_h").innerHTML = "🐷 " + t.pigPrefix + " (<span id=\"pigsum\">0</span> ֏)";
+  $("t_r1").textContent = t.r1;
+  $("t_r2").textContent = t.r2;
+  $("t_r3").textContent = t.r3;
+  $("t_co_h").textContent = t.coH;
+  $("t_co_lbl").textContent = t.coLbl;
+  $("t_co_note").textContent = t.coNote;
+  $("t_res2").textContent = t.res2;
+  $("t_live_note").textContent = t.liveNote;
+  $("t_ex_sum").textContent = t.exSum;
+  $("t_xp_s").textContent = t.xpS;
+  $("t_xp_e").textContent = t.xpE;
+  $("t_xp_res").textContent = t.xpRes;
+  $("t_xp_h").textContent = t.xpH;
+  $("t_xp_cas").textContent = t.xpCas;
+  $("t_xp_spo").textContent = t.xpSpo;
+  $("t_xp_note").textContent = t.xpNote;
+  $("t_date_lbl").textContent = t.dateLbl;
+  $("extxt").textContent = t.ex;
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll(".cp").forEach(b => b.title = t.copy);
+  update();
+  updateLive();
+  updateXP();
+}
 
 function cycle(f, k){
-  const L = PAY[f], i = Math.min(Math.max(k, 1), L.length) - 1, pay = L[i];
+  const Larr = PAY[f], i = Math.min(Math.max(k, 1), Larr.length) - 1, pay = Larr[i];
   const to = pay - (f === 1 ? 0 : DAY);
-  const from = (f === 2 || f === 3) && i > 0 ? L[i-1] : to - (f-1)*DAY;
+  const from = (f === 2 || f === 3) && i > 0 ? Larr[i-1] : to - (f-1)*DAY;
   return {from, to, pay};
 }
 function kFor(f, today){ const i = PAY[f].findIndex(t => t >= today); return i < 0 ? PAY[f].length : i + 1; }
@@ -418,12 +769,12 @@ function copy(btn, text){
 }
 
 function money(cash, level){
-  const half = cash / 2;
+  const t = L(), half = cash / 2;
   $("total").textContent = fmtN(cash); $("out").textContent = fmtN(half);
   const e = $("enough");
   if (cash <= 0) { e.textContent = ""; e.className = ""; }
-  else if (half >= 500) { e.textContent = "✓ Համարվում է քեշբեք"; e.className = "ok"; }
-  else { e.textContent = "Բավարար չէ (պետք է առնվազն 500 դրամ)"; e.className = "no"; }
+  else if (half >= 500) { e.textContent = t.okCas; e.className = "ok"; }
+  else { e.textContent = t.noCas; e.className = "no"; }
   $("pigsum").textContent = fmtN(half);
   [[0.2,20],[0.3,30],[0.5,45]].forEach((p,i) => {
     $("p"+(i+1)).textContent = fmtN(half*p[0]);
@@ -432,26 +783,23 @@ function money(cash, level){
 }
 
 function cashout(level, cash){
-  const box = $("co"), v = $("cdt").value;
+  const t = L(), box = $("co"), v = $("cdt").value;
   coTxt = ""; box.className = "msg";
-  if (!(level >= 1 && level <= 80)) { box.innerHTML = "<p>Մուտքագրեք մակարդակը (1–80)։</p>"; return; }
-  if (level < 20) { box.innerHTML = "<p>Քեշաութ ֆունկցիան հասանելի չէ. այն գործում է Լոյալության Ծրագրի <b>20-րդ</b> մակարդակից սկսած։</p>"; return; }
-  if (!v) { box.innerHTML = "<p>Ընտրեք օրը և ժամը։</p>"; return; }
-  if (cash <= 0) { box.innerHTML = "<p>Կուտակված քեշբեք չկա, ուստի քեշաութի գումար չի ձևավորվում։</p>"; return; }
-  const [d, t] = v.split("T"), [y, m, dn] = d.split("-").map(Number), h = parseInt(t.split(":")[0], 10);
+  if (!(level >= 1 && level <= 80)) { box.innerHTML = "<p>" + t.coEnterLvl + "</p>"; return; }
+  if (level < 20) { box.innerHTML = "<p>" + t.coLowLvl + "</p>"; return; }
+  if (!v) { box.innerHTML = "<p>" + t.coPickDt + "</p>"; return; }
+  if (cash <= 0) { box.innerHTML = "<p>" + t.coZero + "</p>"; return; }
+  const [d, tm] = v.split("T"), [y, m, dn] = d.split("-").map(Number), h = parseInt(tm.split(":")[0], 10);
   const day = Date.UTC(y, m-1, dn), early = h < 10, rate = early ? 50 : 75, amt = cash / 2 * rate / 100;
-  if (amt < 500) { box.innerHTML = "<p>Քեշաութ հնարավոր չէ. " + rate + "%-ի չափով հաշվարկված գումարը (<b>" + fmtN(amt) + " ֏</b>) չի գերազանցում 500 դրամը, այսինքն՝ բավարար չէ։</p>"; return; }
-  const src = early
-    ? "նախորդ օրվա (" + B(ddy(day - DAY)) + ") խաղացած և պարտված խաղադրույքներից ձևավորված քեշբեքից հաշվին փոխանցվող մասի"
-    : "տվյալ օրվա (" + B(ddy(day)) + ") ժամը " + B(t.slice(0,5)) + "-ի դրությամբ խաղացած և պարտված խաղադրույքներից ձևավորված քեշբեքից հաշվին փոխանցվող մասի";
-  const s1 = "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ հասանելի է քեշաութ։ Քեշաութը տրամադրվում է " + src + " " + B(rate + "%") + "-ի չափով՝ " + B(fmtN(amt) + " ֏") + "։";
-  const s2 = "Տեղեկացնում ենք, որ քեշբեքի հաշվարկման ժամանակահատվածում քեշաութից կարելի է օգտվել առավելագույնը մեկ անգամ, և օգտվելուց հետո ժամանակացույցով սահմանված քեշբեքը չի տրամադրվում։";
+  if (amt < 500) { box.innerHTML = "<p>" + t.coLowAmt(rate, fmtN(amt)) + "</p>"; return; }
+  const [s1, s2] = t.coMsg(level, early, ddy(early ? day - DAY : day), tm.slice(0,5), rate, fmtN(amt));
   coTxt = plain(s1 + "\n\n" + s2);
   box.className = "msg has";
-  box.innerHTML = '<div class="pill pct" style="display:inline-block;margin-bottom:10px">' + rate + '%</div> <p>' + html(s1) + '</p><p>' + html(s2) + '</p><button class="cp" title="Պատճենել" onclick="copy(this, coTxt)">📋</button>';
+  box.innerHTML = '<div class="pill pct" style="display:inline-block;margin-bottom:10px">' + rate + '%</div> <p>' + html(s1) + '</p><p>' + html(s2) + '</p><button class="cp" title="' + t.copy + '" onclick="copy(this, coTxt)">📋</button>';
 }
 
 function update(){
+  const tr = L();
   const level = parseInt($("level").value, 10);
   const bet = parseFloat($("bet").value) || 0, win = parseFloat($("win").value) || 0;
   const t = level >= 1 && level <= 80 ? getTier(level) : null;
@@ -463,81 +811,46 @@ function update(){
 
   if (!t) { tier.style.display = st.style.display = tl.style.display = msg.style.display = "none"; return; }
   tier.style.display = "flex";
-  tier.innerHTML = '<span class="pill pct">' + pct + '%</span>' + (f ? '<span class="pill">' + (f===7 ? "Շաբաթական (չորեքշաբթի)" : f===1 ? "Օրական" : f + " օրը մեկ") + '</span>' : '<span class="pill">Քեշբեք չկա</span>');
+  tier.innerHTML = '<span class="pill pct">' + pct + '%</span>' + (f ? '<span class="pill">' + tr.freqPill(f) + '</span>' : '<span class="pill">' + tr.noCb + '</span>');
   if (!f) { st.style.display = tl.style.display = msg.style.display = "none"; return; }
 
   const today = todayUTC(), k = kFor(f, today), c = cycle(f, k), nx = cycle(f, k+1);
   let cls, title;
-  if (c.pay === today) { cls = "today"; title = "Այսօր քեշբեքի օրն է"; }
-  else if (c.pay === today + DAY) { cls = "tomorrow"; title = "Վաղը քեշբեքի օրն է"; }
-  else { cls = "later"; title = "Հաջորդ քեշբեքը՝ " + dd(c.pay); }
+  if (c.pay === today) { cls = "today"; title = tr.todayTitle; }
+  else if (c.pay === today + DAY) { cls = "tomorrow"; title = tr.tomorrowTitle; }
+  else { cls = "later"; title = tr.laterTitle(dd(c.pay)); }
   st.className = "status " + cls; st.style.display = "block";
-  st.innerHTML = "<h2>" + title + "</h2><p>Վճարման օր՝ <b>" + dd(c.pay) + "</b><br>Կուտակվածը՝ <b>" + periodText(c) + "</b> " + ((c.to - c.from) > 2*DAY ? "ժամանակահատվածի" : c.from === c.to ? "օրվա" : "օրերի") + " համար</p>";
-  let h = "<h3>Հաջորդ վճարումները</h3>";
+  const kind = (c.to - c.from) > 2*DAY ? "range" : c.from === c.to ? "day" : "days";
+  st.innerHTML = "<h2>" + title + "</h2><p>" + tr.payDay(dd(c.pay)) + "<br>" + tr.accumulated(periodText(c), kind) + "</p>";
+  let h = "<h3>" + tr.nextPays + "</h3>";
   for (let i = 0; i < 4; i++) { const x = cycle(f, k+i); h += '<div class="item"><span><b>' + dd(x.pay) + "</b></span><span>" + periodText(x) + "</span></div>"; }
   tl.innerHTML = h; tl.style.display = "block";
 
   if (win > bet) {
-    const txt = "Հարգելի օգտատեր, քանի որ Ձեզ մոտ շահումների գումարային արժեքը գերազանցում է խաղարկումների գումարային արժեքին, այս պահին հասանելի քեշբեք չունեք։";
-    msgTxt = txt; msg.className = "msg has";
-    msg.innerHTML = "<p>" + txt + '</p><button class="cp" title="Պատճենել" onclick="copy(this, msgTxt)">📋</button>';
+    msgTxt = tr.winGtBet; msg.className = "msg has";
+    msg.innerHTML = "<p>" + tr.winGtBet + '</p><button class="cp" title="' + tr.copy + '" onclick="copy(this, msgTxt)">📋</button>';
     msg.style.display = "block"; return;
   }
   if (cash <= 0) { msg.style.display = "none"; return; }
-  const fr = f === 7 ? "շաբաթական" : f === 1 ? "օրական" : f + " օրը մեկ";
-  const per = c.from === c.to ? dd(c.from) + " օրվա" : dd(c.from) + "–" + dd(c.to) + " ժամանակահատվածի";
-  const intro = "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ քեշբեքը տրամադրվում է " + B(fr) + "։";
-  let items;
-  if (half >= 500) {
-    const names = [[20,"օրական"],[30,"շաբաթական"],[45,"ամսական"]].filter(p => level >= p[0]).map(p => p[1]);
-    const lst = names.length > 1 ? names.slice(0,-1).join(", ") + " և " + names[names.length-1] : names[0];
-    const avail = !names.length ? "Ձեր ընթացիկ մակարդակում խնայատուփերը դեռ հասանելի չեն։"
-      : "Ձեր ընթացիկ մակարդակում հասանելի " + (names.length > 1 ? "են " : "է ") + B(lst) + " խնայատուփ" + (names.length > 1 ? "երը" : "ը") + "։";
-    items = [
-      {p: intro + " " + per + " համար կուտակված քեշբեքը կփոխանցվի " + B(dd(c.pay)) + "-ին հասանելիության և «Քեշբեք Քեշաութ» բաժնում հաստատելուց հետո, իսկ հաջորդ վճարումը կկատարվի " + B(dd(nx.pay)) + "-ին։"},
-      {p: "Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(fmtN(cash) + " ֏") + ", որից."},
-      {ul: [
-        B(fmtN(half) + " ֏") + "-ը (50%) կփոխանցվի անմիջապես Ձեր հաշվին,",
-        B(fmtN(half) + " ֏") + "-ը (50%) կուղղվի խնայատուփերին՝ բաշխվելով օրական՝ " + B(fmtN(half*0.2) + " ֏") + " (20%), շաբաթական՝ " + B(fmtN(half*0.3) + " ֏") + " (30%) և ամսական՝ " + B(fmtN(half*0.5) + " ֏") + " (50%) բաժինների միջև։"
-      ]},
-      {p: "Տեղեկացնում ենք, որ խնայատուփերի բացման համար գործում են մակարդակային սահմանափակումներ (օրական՝ 20+, շաբաթական՝ 30+, ամսական՝ 45+)։ Հետևաբար, " + avail}
-    ];
-  } else {
-    items = [{p: intro + " " + per + " համար Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(fmtN(cash) + " ֏") + ", որի 50%-ը՝ " + B(fmtN(half) + " ֏") + ", չի գերազանցում 500 դրամը՝ հաշվին փոխանցման նվազագույն շեմը։ Այդ իսկ պատճառով տվյալ ժամանակահատվածի համար քեշբեք հասանելի չէ։"}];
-  }
+  const fr = tr.freqMsg(f), per = tr.perText(c);
+  const names = tr.pigNames.filter(p => level >= p[0]).map(p => p[1]);
+  const items = half >= 500
+    ? tr.casMsgOk(level, fr, per, dd(c.pay), dd(nx.pay), pct, fmtN(cash), fmtN(half), fmtN(half*0.2), fmtN(half*0.3), fmtN(half*0.5), names)
+    : tr.casMsgLow(level, fr, per, pct, fmtN(cash), fmtN(half));
   msgTxt = items.map(i => i.ul ? i.ul.map(x => "* " + plain(x)).join("\n") : plain(i.p)).join("\n\n");
   msg.className = "msg has";
   msg.innerHTML = items.map(i => i.ul ? "<ul>" + i.ul.map(x => "<li>" + html(x) + "</li>").join("") + "</ul>" : "<p>" + html(i.p) + "</p>").join("")
-    + '<button class="cp" title="Պատճենել" onclick="copy(this, msgTxt)">📋</button>';
+    + '<button class="cp" title="' + tr.copy + '" onclick="copy(this, msgTxt)">📋</button>';
   msg.style.display = "block";
 }
 
-(function(){ const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset()); $("cdt").value = n.toISOString().slice(0,16); })();
-["level","bet","win","date","cdt"].forEach(id => $(id).addEventListener("input", update));
-update();
-
-const root = document.documentElement;
-function setTheme(t){
-  root.setAttribute("data-theme", t);
-  try { localStorage.setItem("cb-theme", t); } catch (e) {}
-}
-(function(){
-  let t = null;
-  try { t = localStorage.getItem("cb-theme"); } catch (e) {}
-  if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  root.setAttribute("data-theme", t);
-})();
-$("tg").addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-
 const LTIERS = [[1,9,0],[10,19,3],[20,39,4],[40,74,5],[75,79,6],[80,80,7]];
 const LMIN = 5000;
-const EX = "Հարգելի օգտատեր, ակցիային չեն մասնակցում Լայվ Կազինոյի հետևյալ տեսակի խաղերը՝ Բակարա, Վիշապ Վագր, Սիկ Բո և Թին Փաթթի, ինչպես նաև Ավտո Ռուլետկա Ռետրո x500, x1000, x2000, x5000/Auto Roulette Retro x500, x1000, x2000, x5000, Ավտո Ռուլետկա Արկտիկ//Auto Roulette Arctic, Ավտո Ռուլետկա Արկտիկ/Auto Roulette Arctic x500, x1000, x2000, x5000/Auto Roulette Arctic x500, x1000, x2000, x5000, Ռուլետկա x500, x1000, x2000/Roulette x500, x1000, x2000, Լայվ Ռուլետկա x500, x1000, x2000, x5000/Live Roulette x500, x1000, x2000, x5000, Ֆյուժն Ռուլետկա/Fusion Roulette, Թեքսաս Հոլդ՛եմ ՎԻՊ/Texas Hold’em VIP, Թեքսաս Հոլդ՛եմ Մալթիփլայեր/Texas Hold’em Multiplayer, Անլիմիթիդ Թեքսաս Հոլդ՛եմ/Unlimited Texas Hold’em, Օազիզ ՎԻՊ Պոկեր/Oasis VIP Poker, Ռաշն Պոկեր ՎԻՊ/Russian Poker VIP, Թիփ Լայվ Վեգաս/Tip Live Vegas, Լայվ Վեգաս/Live Vegas, Սիքս Քարդ Պոկեր ՎԻՊ/Six Card Poker VIP։";
-let lmsgTxt = "";
 const lcycle = pay => ({from: pay - 7*DAY, to: pay - DAY, pay});
 const lnext = today => today + ((1 - new Date(today).getUTCDay() + 7) % 7) * DAY;
 
 function updateLive(){
+  const tr = L();
   const level = parseInt($("llevel").value, 10);
   const bet = parseFloat($("lbet").value) || 0, win = parseFloat($("lwin").value) || 0;
   const t = level >= 1 && level <= 80 ? LTIERS.find(x => level >= x[0] && level <= x[1]) : null;
@@ -545,44 +858,35 @@ function updateLive(){
   const tier = $("ltier"), st = $("lstatus"), tl = $("ltl"), msg = $("lmsg"), e = $("lenough");
   $("lout").textContent = fmtN(cash);
   if (cash <= 0) { e.textContent = ""; e.className = ""; }
-  else if (cash >= LMIN) { e.textContent = "✓ Փոխանցվում է հաշվին"; e.className = "ok"; }
-  else { e.textContent = "Բավարար չէ (պետք է առնվազն 5,000 դրամ)"; e.className = "no"; }
+  else if (cash >= LMIN) { e.textContent = tr.okLive; e.className = "ok"; }
+  else { e.textContent = tr.noLive; e.className = "no"; }
   if (!t) { tier.style.display = st.style.display = tl.style.display = msg.style.display = "none"; return; }
   tier.style.display = "flex";
-  tier.innerHTML = '<span class="pill pct">' + pct + '%</span>' + (pct ? '<span class="pill">Ամեն երկուշաբթի՝ մինչև 13:00</span>' : '<span class="pill">Քեշբեք չկա</span>');
+  tier.innerHTML = '<span class="pill pct">' + pct + '%</span>' + (pct ? '<span class="pill">' + tr.liveFreqPill + '</span>' : '<span class="pill">' + tr.noCb + '</span>');
   if (!pct) { st.style.display = tl.style.display = msg.style.display = "none"; return; }
 
   const today = todayUTC(), pay = lnext(today), c = lcycle(pay), nx = lcycle(pay + 7*DAY);
   const per = dd(c.from) + "–" + dd(c.to);
   let cls, title;
-  if (pay === today) { cls = "today"; title = "Այսօր քեշբեքի օրն է"; }
-  else if (pay === today + DAY) { cls = "tomorrow"; title = "Վաղը քեշբեքի օրն է"; }
-  else { cls = "later"; title = "Հաջորդ քեշբեքը՝ " + dd(pay); }
+  if (pay === today) { cls = "today"; title = tr.todayTitle; }
+  else if (pay === today + DAY) { cls = "tomorrow"; title = tr.tomorrowTitle; }
+  else { cls = "later"; title = tr.laterTitle(dd(pay)); }
   st.className = "status " + cls; st.style.display = "block";
-  st.innerHTML = "<h2>" + title + "</h2><p>Վճարման օր՝ <b>" + dd(pay) + "</b> (մինչև ժամը 13:00)<br>Կուտակվածը՝ <b>" + per + "</b> ժամանակահատվածի համար</p>";
-  let h = "<h3>Հաջորդ վճարումները</h3>";
+  st.innerHTML = "<h2>" + title + "</h2><p>" + tr.payDayLive(dd(pay)) + "<br>" + tr.accumulated(per, "range") + "</p>";
+  let h = "<h3>" + tr.nextPays + "</h3>";
   for (let i = 0; i < 4; i++) { const x = lcycle(pay + i*7*DAY); h += '<div class="item"><span><b>' + dd(x.pay) + "</b></span><span>" + dd(x.from) + " – " + dd(x.to) + "</span></div>"; }
   tl.innerHTML = h; tl.style.display = "block";
 
   let paras;
-  if (win > bet) {
-    paras = ["Հարգելի օգտատեր, քանի որ Ձեզ մոտ շահումների գումարային արժեքը գերազանցում է խաղարկումների գումարային արժեքին, այս պահին հասանելի քեշբեք չունեք։"];
-  } else if (cash <= 0) {
-    msg.style.display = "none"; return;
-  } else {
-    const intro = "Հարգելի օգտատեր, Դուք գտնվում եք լոյալության " + B(level) + "-րդ մակարդակում, որտեղ Live Casino քեշբեքը տրամադրվում է շաբաթական՝ ամեն երկուշաբթի, մինչև ժամը " + B("13:00") + "-ը։";
-    if (cash >= LMIN) {
-      paras = [
-        intro + " " + B(per) + " ժամանակահատվածի համար կուտակված քեշբեքը կփոխանցվի " + B(dd(pay)) + "-ին, իսկ հաջորդ վճարումը կկատարվի " + B(dd(nx.pay)) + "-ին։",
-        "Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(fmtN(cash) + " ֏") + ", որը կփոխանցվի անմիջապես Ձեր հաշվին։"
-      ];
-    } else {
-      paras = [intro + " " + B(per) + " ժամանակահատվածի համար Ձեր ընդհանուր " + B(pct + "%") + " քեշբեքը կազմում է " + B(fmtN(cash) + " ֏") + ", որը չի գերազանցում " + B("5000 դրամը") + "՝ հաշվին փոխանցման նվազագույն շեմը։ Այդ իսկ պատճառով տվյալ ժամանակահատվածի համար քեշբեք հասանելի չէ։"];
-    }
-  }
+  if (win > bet) paras = [tr.winGtBet];
+  else if (cash <= 0) { msg.style.display = "none"; return; }
+  else paras = cash >= LMIN
+    ? tr.liveMsgOk(level, per, dd(pay), dd(nx.pay), pct, fmtN(cash))
+    : tr.liveMsgLow(level, per, pct, fmtN(cash));
+
   lmsgTxt = paras.map(plain).join("\n\n");
   msg.className = "msg has";
-  msg.innerHTML = paras.map(p => "<p>" + html(p) + "</p>").join("") + '<button class="cp" title="Պատճենել" onclick="copy(this, lmsgTxt)">📋</button>';
+  msg.innerHTML = paras.map(p => "<p>" + html(p) + "</p>").join("") + '<button class="cp" title="' + tr.copy + '" onclick="copy(this, lmsgTxt)">📋</button>';
   msg.style.display = "block";
 }
 
@@ -596,9 +900,9 @@ const XP_TABLE = [
   145807, 153130, 160691, 168494, 176541, 184837, 193385, 202189, 211252, 220578,
   230170, 240033, 250169, 260583, 279070, 302326, 325581, 372093, 418605, 511628
 ];
-let xpMsgTxt = "";
 
 function updateXP(){
+  const tr = L();
   const s = parseInt($("xpStart").value, 10);
   const e = parseInt($("xpEnd").value, 10);
   const needEl = $("xpNeed"), errEl = $("xpErr"), casEl = $("xpCas"), spoEl = $("xpSpo"), msgEl = $("xpMsg");
@@ -611,7 +915,7 @@ function updateXP(){
   }
   if (e <= s) {
     needEl.textContent = "0";
-    errEl.textContent = "Ֆինիշ մակարդակը պետք է մեծ լինի Ստարտ մակարդակից";
+    errEl.textContent = tr.xpErr;
     errEl.className = "no";
     casEl.textContent = "0 ֏"; spoEl.textContent = "0 ֏";
     msgEl.style.display = "none";
@@ -627,16 +931,15 @@ function updateXP(){
   casEl.textContent = fmtN(casinoAMD) + " ֏";
   spoEl.textContent = fmtN(sportAMD) + " ֏";
 
-  const txt = "Հարգելի օգտատեր, այս պահին Դուք լոյալության " + B(s) + "-րդ մակարդակում եք։ Հաջորդ՝ " + B(e) + "-րդ մակարդակին անցնելու համար անհրաժեշտ է կուտակել ևս " + B(fmtN(diffXP) + " XP") + "։ Դրա համար կարող եք խաղարկել " + B(fmtN(casinoAMD) + " դրամ") + " կազինո բաժնում։" +
-"\n\n" +
-"Իսկ եթե նախընտրում եք սպորտը, ապա անհրաժեշտ է սպորտ բաժնում խաղարկել " + B(fmtN(sportAMD) + " դրամ") + "՝ կատարելով ցանկացած տեսակի խաղադրույք sport.vbet.am կայքում ցանկացած իրադարձության ելքի վրա առնվազն 1.3 գործակցով (էքսպրես և համակարգ խաղադրույքների դեպքում ընդհանուր գործակիցը ևս պետք է լինի առնվազն 1.3)։ Խնդրում ենք հաշվի առնել, որ նշվածից ցածր գործակցով խաղադրույքները միավորներ չեն ապահովում։";
+  const txt = tr.xpMsg(s, e, fmtN(diffXP), fmtN(casinoAMD), fmtN(sportAMD));
   xpMsgTxt = plain(txt);
   msgEl.className = "msg has";
-  msgEl.innerHTML = "<p>" + html(txt) + '</p><button class="cp" title="Պատճենել" onclick="copy(this, xpMsgTxt)">📋</button>';
+  msgEl.innerHTML = txt.split("\n\n").map(p => "<p>" + html(p) + "</p>").join("") + '<button class="cp" title="' + tr.copy + '" onclick="copy(this, xpMsgTxt)">📋</button>';
   msgEl.style.display = "block";
 }
 
-$("extxt").textContent = EX;
+(function(){ const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset()); $("cdt").value = n.toISOString().slice(0,16); })();
+["level","bet","win","date","cdt"].forEach(id => $(id).addEventListener("input", update));
 ["llevel","lbet","lwin","date"].forEach(id => $(id).addEventListener("input", updateLive));
 ["xpStart","xpEnd"].forEach(id => $(id).addEventListener("input", updateXP));
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
@@ -645,8 +948,22 @@ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
   $("pan2").hidden = b.dataset.t !== "pan2";
   $("pan3").hidden = b.dataset.t !== "pan3";
 }));
-updateLive();
-updateXP();
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+const root = document.documentElement;
+function setTheme(t){
+  root.setAttribute("data-theme", t);
+  try { localStorage.setItem("cb-theme", t); } catch (e) {}
+}
+(function(){
+  let t = null;
+  try { t = localStorage.getItem("cb-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  root.setAttribute("data-theme", t);
+})();
+$("tg").addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+applyLang(LANG);
 </script>
 </body>
 </html>
