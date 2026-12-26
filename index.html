@@ -119,8 +119,8 @@ details.sec summary small{display:block;font-weight:500;font-size:12px;color:var
     <section class="col">
       <div class="row">
         <div><label for="level" id="t_lvl1">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="level" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
-        <div><label for="bet">BET</label><input id="bet" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
-        <div><label for="win">WIN</label><input id="win" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+        <div><label for="bet">BET</label><input id="bet" type="text" inputmode="decimal" placeholder="0"></div>
+        <div><label for="win">WIN</label><input id="win" type="text" inputmode="decimal" placeholder="0"></div>
       </div>
       <div class="tier" id="tier"></div>
       <div class="total"><span id="t_tot_lbl">Ընդհանուր հաշվարկված՝</span> <b id="total">0</b> ֏<span id="t_tot_formula">(Bet − Win) × տոկոս / 100</span></div>
@@ -148,8 +148,8 @@ details.sec summary small{display:block;font-weight:500;font-size:12px;color:var
     <section class="col">
       <div class="row">
         <div><label for="llevel" id="t_lvl2">ՄԱԿԱՐԴԱԿ (1–80)</label><input id="llevel" type="number" min="1" max="80" step="1" inputmode="numeric" placeholder="25"></div>
-        <div><label for="lbet">BET</label><input id="lbet" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
-        <div><label for="lwin">WIN</label><input id="lwin" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+        <div><label for="lbet">BET</label><input id="lbet" type="text" inputmode="decimal" placeholder="0"></div>
+        <div><label for="lwin">WIN</label><input id="lwin" type="text" inputmode="decimal" placeholder="0"></div>
       </div>
       <div class="tier" id="ltier"></div>
       <div class="res"><small id="t_res2">Live Casino քեշբեք</small><strong id="lout">0</strong><em id="lenough"></em></div>
@@ -399,6 +399,15 @@ const $ = id => document.getElementById(id);
 const dd = t => { const d = new Date(t); return String(d.getUTCDate()).padStart(2,"0") + "/" + String(d.getUTCMonth()+1).padStart(2,"0"); };
 const ddy = t => dd(t) + "/" + String(new Date(t).getUTCFullYear()).slice(2);
 const fmtN = n => n.toLocaleString("en-US", {maximumFractionDigits: 2});
+function formatMoneyInput(el){
+  let v = el.value.replace(/[^0-9,]/g, "");
+  const parts = v.split(",");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  el.value = parts.length > 1 ? parts[0] + "," + parts.slice(1).join("") : parts[0];
+}
+function parseMoney(id){
+  return parseFloat($(id).value.replace(/\./g, "").replace(",", ".")) || 0;
+}
 const getTier = l => TIERS.find(t => l >= t[0] && l <= t[1]);
 const B = s => "\u0001" + s + "\u0002";
 const plain = s => s.replace(/[\u0001\u0002]/g, "");
@@ -801,7 +810,7 @@ function cashout(level, cash){
 function update(){
   const tr = L();
   const level = parseInt($("level").value, 10);
-  const bet = parseFloat($("bet").value) || 0, win = parseFloat($("win").value) || 0;
+  const bet = parseMoney("bet"), win = parseMoney("win");
   const t = level >= 1 && level <= 80 ? getTier(level) : null;
   const tier = $("tier"), st = $("status"), tl = $("tl"), msg = $("msg");
   const pct = t ? t[2] : 0, f = t ? t[3] : 0;
@@ -852,7 +861,7 @@ const lnext = today => today + ((1 - new Date(today).getUTCDay() + 7) % 7) * DAY
 function updateLive(){
   const tr = L();
   const level = parseInt($("llevel").value, 10);
-  const bet = parseFloat($("lbet").value) || 0, win = parseFloat($("lwin").value) || 0;
+  const bet = parseMoney("lbet"), win = parseMoney("lwin");
   const t = level >= 1 && level <= 80 ? LTIERS.find(x => level >= x[0] && level <= x[1]) : null;
   const pct = t ? t[2] : 0, cash = Math.max(0, bet - win) * pct / 100;
   const tier = $("ltier"), st = $("lstatus"), tl = $("ltl"), msg = $("lmsg"), e = $("lenough");
@@ -939,6 +948,7 @@ function updateXP(){
 }
 
 (function(){ const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset()); $("cdt").value = n.toISOString().slice(0,16); })();
+["bet","win","lbet","lwin"].forEach(id => $(id).addEventListener("input", function(){ formatMoneyInput(this); }));
 ["level","bet","win","date","cdt"].forEach(id => $(id).addEventListener("input", update));
 ["llevel","lbet","lwin","date"].forEach(id => $(id).addEventListener("input", updateLive));
 ["xpStart","xpEnd"].forEach(id => $(id).addEventListener("input", updateXP));
