@@ -766,7 +766,7 @@ function applyLang(lang){
 
 function cycle(f, k){
   const Larr = PAY[f], i = Math.min(Math.max(k, 1), Larr.length) - 1, pay = Larr[i];
-  const to = pay - (f === 1 ? 0 : DAY);
+  const to = pay - DAY;
   const from = (f === 2 || f === 3) && i > 0 ? Larr[i-1] : to - (f-1)*DAY;
   return {from, to, pay};
 }
